@@ -1,0 +1,41 @@
+import tkinter as tk
+from tkinter import messagebox
+from src.growth import calculate_growth
+from src.plotting import plot_growth
+
+def submit():
+    try:
+        initial_capital = float(initial_capital_entry.get())
+        target = float(target_entry.get())
+        max_years = int(max_years_entry.get())
+        returns = list(map(float, returns_entry.get().split(',')))
+
+        years_needed = calculate_growth(initial_capital, target, max_years, returns)
+        plot_growth(initial_capital, target, max_years, returns)
+
+        messagebox.showinfo("Result", f"Years needed to reach target: {years_needed}")
+
+    except ValueError:
+        messagebox.showerror("Input Error", "Please enter valid values.")
+
+app = tk.Tk()
+app.title("Asset Growth Prediction")
+
+tk.Label(app, text="Initial Capital:").grid(row=0)
+tk.Label(app, text="Target:").grid(row=1)
+tk.Label(app, text="Max Years:").grid(row=2)
+tk.Label(app, text="Returns (comma-separated):").grid(row=3)
+
+initial_capital_entry = tk.Entry(app)
+target_entry = tk.Entry(app)
+max_years_entry = tk.Entry(app)
+returns_entry = tk.Entry(app)
+
+initial_capital_entry.grid(row=0, column=1)
+target_entry.grid(row=1, column=1)
+max_years_entry.grid(row=2, column=1)
+returns_entry.grid(row=3, column=1)
+
+tk.Button(app, text='Submit', command=submit).grid(row=4, column=1, pady=4)
+
+app.mainloop()
